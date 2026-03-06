@@ -1,0 +1,233 @@
+STUDENT ASSIGNMENT MANAGEMENT SYSTEM Project Development Roadmap Tech
+Stack: Python + MongoDB + PyMongo
+
+============================================================ SPRINT 1 —
+PROJECT SETUP
+============================================================
+
+Goal: Set up the project structure and MongoDB connection.
+
+Tasks:
+
+1.  Create project folder student-assignment-system
+
+2.  Create the project structure
+
+student-assignment-system/ │ ├── main.py ├── database.py ├── crud.py ├──
+utils.py │ ├── models/ │ └── assignment_model.py │ ├── docs/ │ └──
+assignment_crud_project.txt │ └── requirements.txt
+
+3.  Install dependency pip install pymongo
+
+4.  Add dependency to requirements.txt
+
+5.  In database.py Create MongoDB connection logic.
+
+Your task: Create MongoClient, database, and collection. Return the
+assignments collection so other files can use it.
+
+============================================================ SPRINT 2 —
+ASSIGNMENT DATA MODEL
+============================================================
+
+Goal: Define how assignment documents should look.
+
+File: models/assignment_model.py
+
+Tasks:
+
+Create a function that builds an assignment document.
+
+Inputs: - student_name - assignment_title - subject - due_date
+
+Output dictionary fields:
+
+student_name assignment_title subject due_date status marks
+submission_date
+
+Default values:
+
+status = Pending marks = None submission_date = None
+
+============================================================ SPRINT 3 —
+CREATE ASSIGNMENT (CREATE)
+============================================================
+
+Goal: Insert assignment into MongoDB.
+
+File: crud.py
+
+Create function:
+
+create_assignment()
+
+Responsibilities:
+
+1.  Receive assignment data
+2.  Call assignment model
+3.  Insert document into MongoDB
+
+MongoDB method to use: insert_one()
+
+Update main.py
+
+Menu option:
+
+1 Add Assignment
+
+Ask user for: - Student name - Assignment title - Subject - Due date
+
+Call the create function.
+
+============================================================ SPRINT 4 —
+VIEW ASSIGNMENTS (READ)
+============================================================
+
+Goal: Display assignments cleanly.
+
+In crud.py create:
+
+get_assignments()
+
+MongoDB method: find()
+
+Return assignments list.
+
+In utils.py create a function to display assignments like:
+
+1 Rahul - Math Homework - Pending 2 Priya - Science Project - Submitted
+3 Aman - History Essay - Evaluated
+
+Use: enumerate()
+
+Menu option:
+
+2 View Assignments
+
+============================================================ SPRINT 5 —
+SUBMIT ASSIGNMENT (UPDATE)
+============================================================
+
+Goal: Student submits assignment.
+
+Menu option: 3 Submit Assignment
+
+Flow:
+
+1 Show assignments 2 Ask user for assignment number 3 Convert number to
+MongoDB _id 4 Update assignment
+
+MongoDB method: update_one()
+
+Fields to update:
+
+status = Submitted submission_date = current date
+
+============================================================ SPRINT 6 —
+UPDATE MARKS (UPDATE)
+============================================================
+
+Goal: Teacher evaluates assignment.
+
+Menu option: 4 Update Marks
+
+Flow:
+
+1 Show assignments 2 Select assignment number 3 Ask for marks
+
+Update fields:
+
+marks status = Evaluated
+
+MongoDB method: update_one()
+
+============================================================ SPRINT 7 —
+DELETE ASSIGNMENT (DELETE)
+============================================================
+
+Menu option: 5 Delete Assignment
+
+Flow:
+
+1 Show assignments 2 Select assignment number 3 Delete document
+
+MongoDB method: delete_one()
+
+============================================================ SPRINT 8 —
+SEARCH ASSIGNMENTS
+============================================================
+
+Menu option: 6 Search Assignments
+
+Allow search by:
+
+-   Student name
+-   Subject
+-   Status
+
+MongoDB method: find()
+
+Example filters:
+
+{“student_name”: name} {“subject”: subject} {“status”: status}
+
+============================================================ SPRINT 9 —
+BONUS FEATURES (OPTIONAL)
+============================================================
+
+1.  Overdue assignments
+
+Condition:
+
+due_date < today AND status = Pending
+
+2.  Assignment statistics
+
+Example output:
+
+Total assignments: 15 Pending: 6 Submitted: 5 Evaluated: 4
+
+MongoDB method: count_documents()
+
+============================================================ FINAL MENU
+STRUCTURE ============================================================
+
+1 Add Assignment 2 View Assignments 3 Submit Assignment 4 Update Marks 5
+Delete Assignment 6 Search Assignments 7 Exit
+
+============================================================ WHAT YOU
+WILL LEARN ============================================================
+
+This project helps you practice:
+
+-   CRUD operations
+-   MongoDB data modeling
+-   CLI application design
+-   Modular Python architecture
+-   Data validation
+-   Search queries
+-   Update queries
+
+============================================================ IMPORTANT
+RULE ============================================================
+
+Do not write everything inside main.py.
+
+Keep responsibilities separated:
+
+main.py -> User interaction database.py -> MongoDB connection crud.py ->
+Database operations utils.py -> Helper functions models/ -> Data
+structure
+
+============================================================ HOW TO ASK
+FOR HELP ============================================================
+
+If you get stuck, ask questions like:
+
+“My create_assignment function is not inserting data”
+
+or
+
+“How do I map assignment number to MongoDB _id?”
+
+Then work step-by-step to solve the problem.

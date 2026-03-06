@@ -1,0 +1,104 @@
+STUDENT ASSIGNMENT MANAGEMENT SYSTEM (CRUD PROJECT)
+
+  --------------------------------------------------
+  SCENARIO
+  --------------------------------------------------
+  You are building a simple system for a school to
+  manage student assignments.
+
+  Teachers want a system where they can: - Add
+  assignments - Track which student submitted -
+  Update assignment status - Delete assignments if
+  needed - View assignments easily
+
+  The system will run as a CLI (terminal)
+  application. MongoDB will store all the data.
+  --------------------------------------------------
+
+DATA MODEL (THINK ABOUT IT)
+
+Each assignment should contain information like:
+
+student_name assignment_title subject due_date status marks
+submission_date
+
+Example document:
+
+{ student_name: “Rahul”, assignment_title: “Math Homework 5”, subject:
+“Mathematics”, due_date: “2026-03-10”, status: “Pending”, marks: null,
+submission_date: null }
+
+  --------------------------------------------------
+  YOUR TASK
+  --------------------------------------------------
+  Build a menu-driven CLI program.
+
+  Example Menu:
+
+  1 Add Assignment 2 View All Assignments 3 Submit
+  Assignment 4 Update Marks 5 Delete Assignment 6
+  Search Assignments 7 Exit
+  --------------------------------------------------
+
+FEATURES YOU MUST IMPLEMENT
+
+1.  CREATE ASSIGNMENT Teacher adds a new assignment and enters:
+
+Student Name Assignment Title Subject Due Date
+
+Store with default values:
+
+status = Pending marks = None submission_date = None
+
+2.  VIEW ASSIGNMENTS Display assignments in a numbered list.
+
+Example:
+
+1 Rahul - Math Homework 5 - Pending 2 Priya - Science Project -
+Submitted 3 Aman - History Essay - Pending
+
+3.  SUBMIT ASSIGNMENT User selects assignment number and updates:
+
+status = Submitted submission_date = today’s date
+
+4.  UPDATE MARKS Teacher enters marks and updates:
+
+marks status = Evaluated
+
+5.  DELETE ASSIGNMENT User selects assignment number and deletes the
+    document from MongoDB.
+
+6.  SEARCH ASSIGNMENTS Allow searching by:
+
+student name subject status
+
+  ---------------------------
+  BONUS FEATURES (OPTIONAL)
+  ---------------------------
+
+Filter assignments by: Pending Submitted Evaluated
+
+Show overdue assignments where: due_date < today AND status = Pending
+
+Show statistics such as:
+
+Total Assignments Pending Submitted Evaluated
+
+  ------------------------
+  TECHNICAL REQUIREMENTS
+  ------------------------
+
+Use:
+
+Python pymongo MongoDB Functions Loop menu enumerate() for numbering
+
+  ------------------
+  DESIGN QUESTIONS
+  ------------------
+
+Before coding, answer these:
+
+1.  What will your collection name be?
+2.  What fields will each document contain?
+3.  How will you convert assignment number to MongoDB _id?
+4.  How will you store the date?
